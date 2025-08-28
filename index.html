@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Shopping Site</title>
+
+  <!-- Link to external CSS -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- HEADER SECTION -->
+  <header>
+    <div class="logo">ShopEase</div>
+
+    <!-- Navigation Bar -->
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><button id="cart-btn">🛒 Cart (<span id="cart-count">0</span>)</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Welcome to ShopEase</h1>
+    <p>Your favorite online store for everything you love.</p>
+    <a href="#products" class="btn">Shop Now</a>
+  </section>
+
+  <!-- PRODUCT LISTING SECTION -->
+  <section id="products" class="products">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+
+      <!-- Product Card Template -->
+      <div class="product-card">
+        <img src="https://via.placeholder.com/200" alt="Product 1" />
+        <h3>Product 1</h3>
+        <p>$19.99</p>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://via.placeholder.com/200" alt="Product 2" />
+        <h3>Product 2</h3>
+        <p>$29.99</p>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://via.placeholder.com/200" alt="Product 3" />
+        <h3>Product 3</h3>
+        <p>$39.99</p>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <!-- Add more product cards as needed -->
+
+    </div>
+  </section>
+
+  <!-- FOOTER SECTION -->
+  <footer>
+    <p>&copy; 2025 ShopEase. All rights reserved.</p>
+  </footer>
+
+  <!-- BASIC JAVASCRIPT FOR CART INTERACTION -->
+  <script>
+    // Initialize cart count
+    let cartCount = 0;
+
+    // Get all 'Add to Cart' buttons
+    const addToCartButtons = document.querySelectorAll(".add-to-cart");
+
+    // Get cart count display
+    const cartDisplay = document.getElementById("cart-count");
+
+    // Loop through each button and attach click event
+    addToCartButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        cartCount++;
+        cartDisplay.textContent = cartCount;
+
+        // Optional feedback
+        alert("Added to cart!");
+      });
+    });
+
+    // You can add more JavaScript here for animations or cart details
+  </script>
+
+</body>
+</html>
